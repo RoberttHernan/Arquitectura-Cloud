@@ -1,0 +1,81 @@
+# ==========================================
+# VARIABLES DE ENTORNO (NUNCA SUBIR)
+# ==========================================
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+
+# ==========================================
+# DEPENDENCIAS Y MÓDULOS
+# ==========================================
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ==========================================
+# COMPILACIÓN Y BUILD
+# ==========================================
+dist/
+build/
+out/
+*.min.js
+*.min.css
+
+# ==========================================
+# EDITOR Y IDE
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+
+# ==========================================
+# LOGS Y ARCHIVOS TEMPORALES
+# ==========================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ==========================================
+# ARCHIVOS DEL SISTEMA
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+*.pem
+*.key
+*.crt
+
+# ==========================================
+# CACHÉ
+# ==========================================
+.cache/
+.parcel-cache
+.next
+out
+
+# ==========================================
+# PRUEBAS
+# ==========================================
+coverage/
+.nyc_output/
+
+# ==========================================
+# ARCHIVOS COMPRIMIDOS
+# ==========================================
+*.zip
+*.rar
+*.7z
+*.tar.gz

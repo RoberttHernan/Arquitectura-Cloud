@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudCinema - Registro</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="login-container">
+    <form id="registerForm">
+        <div class="form-header">
+            <h2>Crear Cuenta</h2>
+            <p class="subtitle">Regístrate en CloudCinema</p>
+        </div>
+
+        <input 
+            type="text" 
+            id="nombre" 
+            placeholder="Nombre completo" 
+            required
+        >
+
+        <input 
+            type="email" 
+            id="correo" 
+            placeholder="Correo electrónico" 
+            required
+        >
+
+        <input 
+            type="password" 
+            id="contrasena" 
+            placeholder="Contraseña" 
+            required
+        >
+
+        <button type="submit">Registrarse</button>
+
+        <p id="registerMsg" class="error"></p>
+    </form>
+
+    <div class="login-footer">
+        <p>¿Ya tienes cuenta? <a href="login.html">Iniciar sesión</a></p>
+    </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>

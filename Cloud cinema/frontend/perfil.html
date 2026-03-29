@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CloudCinema - Perfil</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Mi Perfil</h1>
+    <div class="user-info">
+        <span id="userName"></span>
+        <button id="logoutBtn">Cerrar sesión</button>
+    </div>
+</header>
+
+<main class="profile-container">
+    <div class="profile-card">
+        <img id="profileImage" src="" alt="Foto de perfil">
+        
+        <form id="profileForm">
+            <input type="text" id="nombre" placeholder="Nombre completo" required>
+            <input type="file" id="foto" accept="image/*">
+            <input type="password" id="contrasena_actual" placeholder="Contraseña actual" required>
+            <button type="submit">Actualizar Perfil</button>
+        </form>
+
+        <p id="profileMsg"></p>
+    </div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/perfil.js"></script>
+</body>
+</html>
