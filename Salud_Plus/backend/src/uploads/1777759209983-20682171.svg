@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 880" font-family="'Segoe UI', Arial, sans-serif">
+  <!-- ============================================================ -->
+  <!-- Definiciones: marcadores de flecha                           -->
+  <!-- ============================================================ -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d28d9"/>
+    </marker>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="1100" height="880" fill="#f8fafc"/>
+
+  <!-- ============================================================ -->
+  <!-- Título                                                       -->
+  <!-- ============================================================ -->
+  <text x="550" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">
+    Modelo Conceptual del Grafo en Neo4j
+  </text>
+  <text x="550" y="62" text-anchor="middle" font-size="12" fill="#475569">
+    Sistema de Recomendación de Películas - Bases de Datos 2 - Segundo Proyecto
+  </text>
+
+  <!-- ============================================================ -->
+  <!-- RELACIONES                                                   -->
+  <!-- ============================================================ -->
+
+  <!-- USUARIO -> PELICULA : CALIFICO  (curva que se desvía a la izquierda) -->
+  <path d="M 215 240 Q 200 360 440 405" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <g transform="translate(225, 360)">
+    <rect x="-58" y="-22" width="116" height="44" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2"/>
+    <text x="0" y="-7" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">CALIFICÓ</text>
+    <text x="0" y="6" text-anchor="middle" font-size="8.5" fill="#1e3a8a">puntuacion, fecha,</text>
+    <text x="0" y="16" text-anchor="middle" font-size="8.5" fill="#1e3a8a">comentario</text>
+  </g>
+
+  <!-- USUARIO -> PELICULA : VIO  (curva que se desvía a la derecha) -->
+  <path d="M 305 200 Q 460 280 490 395" fill="none" stroke="#6d28d9" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <g transform="translate(450, 290)">
+    <rect x="-58" y="-22" width="116" height="44" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="0" y="-7" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">VIO</text>
+    <text x="0" y="6" text-anchor="middle" font-size="8.5" fill="#5b21b6">fecha_visualizacion,</text>
+    <text x="0" y="16" text-anchor="middle" font-size="8.5" fill="#5b21b6">completo</text>
+  </g>
+
+  <!-- USUARIO -> GENERO : LE_GUSTA -->
+  <line x1="305" y1="160" x2="775" y2="160" stroke="#047857" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <g transform="translate(540, 145)">
+    <rect x="-55" y="-15" width="110" height="30" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="1.2"/>
+    <text x="0" y="-1" text-anchor="middle" font-size="11" font-weight="700" fill="#064e3b">LE_GUSTA</text>
+    <text x="0" y="11" text-anchor="middle" font-size="8.5" fill="#064e3b">nivel_interes</text>
+  </g>
+
+  <!-- USUARIO -> USUARIO : ES_AMIGO_DE (self-loop arriba del nodo) -->
+  <path d="M 175 105 C 165 50, 265 50, 255 105" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g transform="translate(215, 50)">
+    <rect x="-65" y="-22" width="130" height="44" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+    <text x="0" y="-7" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">ES_AMIGO_DE</text>
+    <text x="0" y="6" text-anchor="middle" font-size="8.5" fill="#1e293b">fecha_amistad</text>
+    <text x="0" y="16" text-anchor="middle" font-size="8.5" fill="#1e293b">(bidireccional)</text>
+  </g>
+
+  <!-- PELICULA -> GENERO : PERTENECE_A -->
+  <line x1="610" y1="430" x2="820" y2="220" stroke="#047857" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <g transform="translate(740, 295) rotate(-45)">
+    <rect x="-60" y="-15" width="120" height="30" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="1.2"/>
+    <text x="0" y="5" text-anchor="middle" font-size="11" font-weight="700" fill="#064e3b">PERTENECE_A</text>
+  </g>
+
+  <!-- ACTOR -> PELICULA : ACTUO_EN -->
+  <line x1="280" y1="650" x2="445" y2="510" stroke="#c2410c" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <g transform="translate(380, 575) rotate(-40)">
+    <rect x="-55" y="-22" width="110" height="44" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.2"/>
+    <text x="0" y="-7" text-anchor="middle" font-size="11" font-weight="700" fill="#7c2d12">ACTUÓ_EN</text>
+    <text x="0" y="6" text-anchor="middle" font-size="8.5" fill="#7c2d12">personaje</text>
+  </g>
+
+  <!-- DIRECTOR -> PELICULA : DIRIGIO -->
+  <line x1="820" y1="650" x2="555" y2="510" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <g transform="translate(720, 600) rotate(28)">
+    <rect x="-50" y="-15" width="100" height="30" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+    <text x="0" y="5" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">DIRIGIÓ</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- NODOS                                                        -->
+  <!-- ============================================================ -->
+
+  <!-- USUARIO (top-left) -->
+  <g>
+    <rect x="125" y="105" width="180" height="135" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+    <rect x="125" y="105" width="180" height="32" rx="14" fill="#1d4ed8"/>
+    <rect x="125" y="120" width="180" height="17" fill="#1d4ed8"/>
+    <text x="215" y="127" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Usuario</text>
+    <line x1="135" y1="142" x2="295" y2="142" stroke="#cbd5e1" stroke-width="0.5"/>
+    <text x="140" y="158" font-size="11" fill="#1e293b" font-weight="600">id_usuario  : Integer (PK)</text>
+    <text x="140" y="174" font-size="11" fill="#1e293b">nombre      : String</text>
+    <text x="140" y="190" font-size="11" fill="#1e293b">email       : String (UQ)</text>
+    <text x="140" y="206" font-size="11" fill="#1e293b">edad        : Integer</text>
+    <text x="140" y="222" font-size="11" fill="#1e293b">pais        : String</text>
+  </g>
+
+  <!-- GENERO (top-right) -->
+  <g>
+    <rect x="775" y="105" width="180" height="115" rx="14" fill="#ffffff" stroke="#047857" stroke-width="2.5"/>
+    <rect x="775" y="105" width="180" height="32" rx="14" fill="#047857"/>
+    <rect x="775" y="120" width="180" height="17" fill="#047857"/>
+    <text x="865" y="127" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Genero</text>
+    <line x1="785" y1="142" x2="945" y2="142" stroke="#cbd5e1" stroke-width="0.5"/>
+    <text x="790" y="158" font-size="11" fill="#1e293b" font-weight="600">id_genero    : Integer (PK)</text>
+    <text x="790" y="174" font-size="11" fill="#1e293b">nombre       : String (UQ)</text>
+    <text x="790" y="190" font-size="11" fill="#1e293b">descripcion  : String</text>
+  </g>
+
+  <!-- PELICULA (center) -->
+  <g>
+    <rect x="430" y="395" width="180" height="135" rx="14" fill="#ffffff" stroke="#0e7490" stroke-width="2.5"/>
+    <rect x="430" y="395" width="180" height="32" rx="14" fill="#0e7490"/>
+    <rect x="430" y="410" width="180" height="17" fill="#0e7490"/>
+    <text x="520" y="417" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Pelicula</text>
+    <line x1="440" y1="432" x2="600" y2="432" stroke="#cbd5e1" stroke-width="0.5"/>
+    <text x="445" y="448" font-size="11" fill="#1e293b" font-weight="600">id_pelicula  : Integer (PK)</text>
+    <text x="445" y="464" font-size="11" fill="#1e293b">titulo       : String</text>
+    <text x="445" y="480" font-size="11" fill="#1e293b">anio         : Integer</text>
+    <text x="445" y="496" font-size="11" fill="#1e293b">duracion     : Integer</text>
+    <text x="445" y="512" font-size="11" fill="#1e293b">sinopsis     : String</text>
+  </g>
+
+  <!-- ACTOR (bottom-left) -->
+  <g>
+    <rect x="125" y="600" width="180" height="120" rx="14" fill="#ffffff" stroke="#c2410c" stroke-width="2.5"/>
+    <rect x="125" y="600" width="180" height="32" rx="14" fill="#c2410c"/>
+    <rect x="125" y="615" width="180" height="17" fill="#c2410c"/>
+    <text x="215" y="622" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Actor</text>
+    <line x1="135" y1="637" x2="295" y2="637" stroke="#cbd5e1" stroke-width="0.5"/>
+    <text x="140" y="653" font-size="11" fill="#1e293b" font-weight="600">id_actor          : Integer (PK)</text>
+    <text x="140" y="669" font-size="11" fill="#1e293b">nombre            : String</text>
+    <text x="140" y="685" font-size="11" fill="#1e293b">fecha_nacimiento  : Date</text>
+    <text x="140" y="701" font-size="11" fill="#1e293b">nacionalidad      : String</text>
+  </g>
+
+  <!-- DIRECTOR (bottom-right) -->
+  <g>
+    <rect x="775" y="600" width="180" height="120" rx="14" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+    <rect x="775" y="600" width="180" height="32" rx="14" fill="#b91c1c"/>
+    <rect x="775" y="615" width="180" height="17" fill="#b91c1c"/>
+    <text x="865" y="622" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Director</text>
+    <line x1="785" y1="637" x2="945" y2="637" stroke="#cbd5e1" stroke-width="0.5"/>
+    <text x="790" y="653" font-size="11" fill="#1e293b" font-weight="600">id_director       : Integer (PK)</text>
+    <text x="790" y="669" font-size="11" fill="#1e293b">nombre            : String</text>
+    <text x="790" y="685" font-size="11" fill="#1e293b">fecha_nacimiento  : Date</text>
+    <text x="790" y="701" font-size="11" fill="#1e293b">nacionalidad      : String</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- LEYENDA  (apilada en filas, sin columnas)                    -->
+  <!-- ============================================================ -->
+  <g transform="translate(40, 760)">
+    <rect x="0" y="0" width="1020" height="105" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="15" y="20" font-size="12" font-weight="700" fill="#0f172a">Convenciones del modelo</text>
+
+    <text x="15" y="40" font-size="10.5" fill="#334155">
+      <tspan font-weight="700">Etiquetas de nodo:</tspan> singular y CamelCase (Usuario, Pelicula, Genero, Actor, Director).
+    </text>
+    <text x="15" y="56" font-size="10.5" fill="#334155">
+      <tspan font-weight="700">Tipos de relación:</tspan> mayúsculas con guiones bajos (CALIFICÓ, VIO, ES_AMIGO_DE, PERTENECE_A, ACTUÓ_EN, DIRIGIÓ, LE_GUSTA).
+    </text>
+    <text x="15" y="72" font-size="10.5" fill="#334155">
+      <tspan font-weight="700">PK:</tspan> propiedad clave con constraint UNIQUE e índice automático. <tspan font-weight="700">UQ:</tspan> propiedad con constraint UNIQUE adicional.
+    </text>
+    <text x="15" y="88" font-size="10.5" fill="#334155">
+      <tspan font-weight="700">ES_AMIGO_DE:</tspan> se almacena una sola vez por par de usuarios y se consulta con patrón no dirigido (-[:ES_AMIGO_DE]-).
+    </text>
+  </g>
+</svg>

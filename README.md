@@ -15,6 +15,16 @@ Plataforma web de streaming de películas construida sobre AWS. Implementa una a
 
 ---
 
+### [Salud Plus](./Salud_Plus/)
+
+Plataforma de salud digital para gestión de citas médicas construida con Docker Compose. Conecta pacientes, médicos y administradores en un sistema full-stack con autenticación JWT, doble factor (2FA vía email) y notificaciones automáticas.
+
+**Servicios:** Frontend React + Vite · Backend Express · PostgreSQL 15 · Docker Compose
+**Stack:** React 19 · Node.js · Express 5 · PostgreSQL · JWT · Nodemailer · Jest · Cypress
+**Demo:** [saludplus360.tech](https://saludplus360.tech)
+
+---
+
 ## Sobre este repositorio
 
 Este repositorio reúne implementaciones prácticas de arquitecturas cloud en diversas plataformas (principalmente AWS). El objetivo es explorar y demostrar patrones comunes en el diseño de sistemas distribuidos:
